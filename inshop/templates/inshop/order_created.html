@@ -1,0 +1,29 @@
+{% extends 'inshop/base.html' %}
+
+{% block title %}Замовлення оформлено — RigForge{% endblock %}
+
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full bg-[#121215] border border-zinc-800/80 rounded-2xl p-8 text-center">
+
+        <div class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-5 text-xl font-bold">
+            ✓
+        </div>
+
+        <h1 class="text-2xl font-bold text-white mb-2">Замовлення прийнято</h1>
+        <p class="text-xs text-zinc-500 font-mono uppercase tracking-wider mb-6">
+            Замовлення #{{ order.id }}
+        </p>
+
+        <div class="bg-[#18181c] border border-zinc-800/80 rounded-xl p-4 mb-6 text-sm flex items-center justify-between">
+            <span class="text-zinc-400">Сума до сплати</span>
+            <span class="font-bold text-white">{{ order.total_price }} ₴</span>
+        </div>
+
+        <a href="{% url 'inshop:catalog' %}" class="inline-block w-full bg-white hover:bg-zinc-200 text-black text-sm font-semibold py-3 rounded-full transition-colors">
+            Повернутися в каталог
+        </a>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'inshop/base.html' %}
+
+{% block title %}Історія замовлень — RigForge{% endblock %}
+
+{% block content %}
+<div class="min-h-screen text-zinc-200 px-4 py-8 max-w-4xl mx-auto">
+
+    <div class="flex items-end justify-between mb-8 pb-6 border-b border-zinc-800/80">
+        <div>
+            <h1 class="text-3xl font-bold tracking-tight text-white">Мої замовлення</h1>
+            <p class="text-xs text-zinc-500 mt-1 font-mono uppercase tracking-wider">
+                Історія покупок
+            </p>
+        </div>
+        <a href="{% url 'inshop:catalog' %}" class="text-xs text-zinc-400 hover:text-white transition-colors">
+            ← До каталогу
+        </a>
+    </div>
+
+    {% if orders %}
+        <div class="space-y-4">
+            {% for order in orders %}
+                <div class="bg-[#121215] border border-zinc-800/80 rounded-2xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-4 border-b border-zinc-800/70">
+                        <div>
+                            <span class="text-sm font-mono font-bold text-white">Замовлення #{{ order.id }}</span>
+                            {% if order.created_at %}
+                                <span class="text-xs text-zinc-500 ml-3">{{ order.created_at|date:"d.m.Y H:i" }}</span>
+                            {% endif %}
+                        </div>
+                        <span class="text-lg font-bold text-white">{{ order.total_price }} ₴</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        {% for item in order.orderitem_set.all %}
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-zinc-300">{{ item.product.name }}</span>
+                                <span class="text-zinc-500 font-mono text-xs">
+                                    {{ item.quantity }} шт. × {{ item.price }} ₴
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-20 border border-dashed border-zinc-800 rounded-2xl">
+            <p class="text-zinc-500 text-sm mb-4">У тебе ще немає замовлень.</p>
+            <a href="{% url 'inshop:catalog' %}" class="inline-block bg-white hover:bg-zinc-200 text-black text-xs font-semibold px-6 py-2.5 rounded-full transition-colors">
+                Перейти в каталог
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

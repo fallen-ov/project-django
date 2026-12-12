@@ -1,0 +1,33 @@
+{% extends 'inshop/base.html' %}
+
+{% block title %}404 — Сторінку не знайдено // RigForge{% endblock %}
+
+{% block content %}
+<div class="min-h-[65vh] flex items-center justify-center px-4 py-12">
+    <div class="glass-card rounded-[28px] p-8 sm:p-12 bg-white/60 dark:bg-charcoal/55 border border-zinc-950/10 dark:border-white/10 shadow-2xl max-w-lg w-full text-center flex flex-col items-center">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs font-mono uppercase tracking-wider mb-6">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+            Error 0x404 // Socket Empty
+        </div>
+
+
+        <h1 class="text-7xl sm:text-8xl font-black tracking-tight text-zinc-950 dark:text-white mb-3">
+            404
+        </h1>
+
+
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-8 max-w-sm leading-relaxed">
+            Запитувану конфігурацію або компонент не знайдено. Можливо, посилання пошкоджене або сторінку було перенесено.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+            <a href="{% url 'inshop:home' %}" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 text-xs font-semibold hover:opacity-90 transition-all text-center">
+                На головну
+            </a>
+            <a href="{% url 'inshop:catalog' %}" class="w-full sm:w-auto px-6 py-2.5 rounded-full border border-zinc-950/10 dark:border-white/10 text-zinc-950 dark:text-white text-xs font-semibold hover:bg-zinc-950/5 dark:hover:bg-white/5 transition-all text-center">
+                До каталогу
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

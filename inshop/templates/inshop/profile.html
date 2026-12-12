@@ -1,0 +1,75 @@
+{% extends 'inshop/base.html' %}
+
+{% block title %}Особистий профіль — RigForge{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-8">
+    <div class="mb-6">
+        <a href="{% url 'inshop:catalog' %}" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 dark:hover:text-white transition-colors">
+            ← Повернутися до каталогу
+        </a>
+    </div>
+
+    <div class="glass-card rounded-[26px] p-8 bg-white/60 dark:bg-charcoal/55 border border-zinc-950/10 dark:border-white/10 shadow-lg">
+
+        <div class="flex items-center gap-5 pb-6 border-b border-zinc-950/10 dark:border-white/10">
+            {% if user.profile.avatar %}
+                <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="w-16 h-16 rounded-full object-cover border border-zinc-950/15 dark:border-white/15 shadow-sm">
+            {% else %}
+                <div class="w-16 h-16 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 flex items-center justify-center text-xl font-bold uppercase shadow-sm">
+                    {{ user.username|slice:":1" }}
+                </div>
+            {% endif %}
+
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">{{ user.username }}</h1>
+                    <a href="{% url 'inshop:profile_edit' %}"
+                       title="Редагувати профіль"
+                       class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-950/5 dark:hover:bg-white/10 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                        </svg>
+                    </a>
+                </div>
+                <span class="text-xs text-zinc-500">ID клієнта: #{{ user.id }}</span>
+            </div>
+        </div>
+
+
+        <div class="mt-6 space-y-4 text-sm">
+            <div class="flex items-center justify-between py-2 border-b border-zinc-950/5 dark:border-white/5">
+                <span class="text-zinc-500">Логін</span>
+                <span class="font-medium text-zinc-950 dark:text-white">{{ user.username }}</span>
+            </div>
+
+            <div class="flex items-center justify-between py-2 border-b border-zinc-950/5 dark:border-white/5">
+                <span class="text-zinc-500">Електронна пошта</span>
+                <span class="font-medium text-zinc-950 dark:text-white">{{ user.email|default:"Не вказано" }}</span>
+            </div>
+
+            <div class="flex items-center justify-between py-2 border-b border-zinc-950/5 dark:border-white/5">
+                <span class="text-zinc-500">Номер телефону</span>
+                <span class="font-medium text-zinc-950 dark:text-white">{{ user.profile.phone|default:"Не вказано" }}</span>
+            </div>
+
+            <div class="flex items-center justify-between py-2 border-b border-zinc-950/5 dark:border-white/5">
+                <span class="text-zinc-500">Адреса доставки</span>
+                <span class="font-medium text-zinc-950 dark:text-white text-right max-w-[280px] truncate">
+                    {{ user.profile.address|default:"Не вказано" }}
+                </span>
+            </div>
+        </div>
+
+        <div class="mt-8 pt-4 flex items-center justify-between">
+            <span class="text-xs text-zinc-500">В системі з: {{ user.date_joined|date:"d.m.Y" }}</span>
+            <a href="/admin/logout/" class="text-xs font-semibold text-rose-500 hover:text-rose-600 transition-colors">
+                Вийти з акаунта
+            </a>
+            <a href="{% url 'inshop:order_history' %}" class="inline-flex items-center justify-center bg-[#18181c] hover:bg-zinc-800 border border-zinc-800 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-colors">
+                Історія замовлень
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

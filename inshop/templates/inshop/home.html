@@ -1,0 +1,62 @@
+{% extends 'inshop/base.html' %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto text-center flex flex-col items-center pt-8 pb-16">
+    <div class="glass-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/65 dark:bg-white/[0.05] border border-zinc-950/10 dark:border-white/12 text-xs sm:text-[13px] font-medium text-zinc-700 dark:text-zinc-300 mb-8 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-zinc-900 dark:bg-white opacity-80"></span>
+        <span>Нове покоління заліза • 2026</span>
+    </div>
+
+    <h1 class="text-4xl sm:text-5xl md:text-[64px] font-semibold tracking-[-0.035em] leading-[1.08] text-zinc-950 dark:text-white mb-6">
+        Збери систему без компромісів
+    </h1>
+
+    <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl mb-11 font-normal">
+        Преміальні комплектуючі та периферія для тих, хто цінує тишу, потужність та естетику.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+        <a href="{% url 'inshop:catalog' %}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 text-sm sm:text-[15px] font-semibold shadow-[0_12px_30px_rgba(9,9,11,0.18)] dark:shadow-[0_12px_34px_rgba(255,255,255,0.14)] hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.99] group cursor-pointer transition-all">
+            <span>Перейти до каталогу</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+        </a>
+
+        <a href="{% url 'inshop:catalog' %}" class="w-full sm:w-auto glass-pill inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-white/60 dark:bg-white/[0.05] border border-zinc-950/15 dark:border-white/15 text-zinc-900 dark:text-zinc-100 text-sm sm:text-[15px] font-semibold hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.99] transition-all">
+            Всі комплектуючі
+        </a>
+    </div>
+</section>
+
+<section class="mt-12 sm:mt-16" aria-label="Переваги RigForge">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="glass-card group rounded-[26px] p-7 bg-white/60 dark:bg-charcoal/55 border border-zinc-950/10 dark:border-white/10 shadow-[0_8px_32px_rgba(9,9,11,0.04)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all">
+            <h2 class="text-lg font-semibold tracking-[-0.015em] text-zinc-950 dark:text-white mb-2.5">
+                Офіційна гарантія
+            </h2>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Тільки сертифіковані комплектуючі з прямою підтримкою.
+            </p>
+        </article>
+
+        <article class="glass-card group rounded-[26px] p-7 bg-white/60 dark:bg-charcoal/55 border border-zinc-950/10 dark:border-white/10 shadow-[0_8px_32px_rgba(9,9,11,0.04)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all">
+            <h2 class="text-lg font-semibold tracking-[-0.015em] text-zinc-950 dark:text-white mb-2.5">
+                Перевірка сумісності
+            </h2>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Кожна збірка тестується на сумісність та стабільність.
+            </p>
+        </article>
+
+        <article class="glass-card group rounded-[26px] p-7 bg-white/60 dark:bg-charcoal/55 border border-zinc-950/10 dark:border-white/10 shadow-[0_8px_32px_rgba(9,9,11,0.04)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all">
+            <h2 class="text-lg font-semibold tracking-[-0.015em] text-zinc-950 dark:text-white mb-2.5">
+                Швидка доставка
+            </h2>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Надійне пакування та відправка в день замовлення.
+            </p>
+        </article>
+    </div>
+</section>
+{% endblock %}

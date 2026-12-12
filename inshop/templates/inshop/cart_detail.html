@@ -1,0 +1,76 @@
+{% extends 'inshop/base.html' %}
+
+{% block content %}
+<div class="min-h-screen text-zinc-200 px-4 py-8 max-w-5xl mx-auto">
+
+    <div class="flex items-end justify-between mb-8 pb-6 border-b border-zinc-800/80">
+        <div>
+            <h1 class="text-3xl font-bold tracking-tight text-white">Кошик</h1>
+            <p class="text-xs text-zinc-500 mt-1 font-mono uppercase tracking-wider">
+                RigForge Checkout
+            </p>
+        </div>
+        <a href="{% url 'inshop:catalog' %}" class="text-xs text-zinc-400 hover:text-white transition-colors">
+            ← Повернутися в каталог
+        </a>
+    </div>
+
+    {% if cart.cart %}
+        <div class="space-y-4 mb-8">
+            {% for item in cart %}
+                {% with product=item.product %}
+                <div class="bg-[#121215] border border-zinc-800/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-[#18181c] rounded-xl p-2 flex items-center justify-center shrink-0">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="max-h-full max-w-full object-contain">
+                            {% else %}
+                                <span class="text-zinc-600 text-[10px] font-mono">NO IMG</span>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <a href="{% url 'inshop:product_detail' product.id %}" class="text-sm font-semibold text-white hover:text-zinc-300 transition-colors">
+                                {{ product.name }}
+                            </a>
+                            <p class="text-xs text-zinc-500 font-mono mt-1">
+                                {{ item.price }} ₴ × {{ item.quantity }} шт.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto pt-3 sm:pt-0 border-t sm:border-t-0 border-zinc-800/70">
+                        <span class="text-base font-bold text-white whitespace-nowrap">
+                            {{ item.total_price }} ₴
+                        </span>
+                        <a href="{% url 'inshop:cart_remove' product.id %}" class="text-xs text-zinc-400 hover:text-red-400 border border-zinc-800 hover:border-red-500/40 px-3.5 py-1.5 rounded-full transition-colors">
+                            Видалити
+                        </a>
+                    </div>
+
+                </div>
+                {% endwith %}
+            {% endfor %}
+        </div>
+
+
+        <div class="bg-[#121215] border border-zinc-800/80 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="text-xs text-zinc-500 font-mono uppercase block">Разом до сплати</span>
+                <span class="text-2xl font-bold text-white">{{ cart.get_total_price }} ₴</span>
+            </div>
+            <a href="{% url 'inshop:order_create' %}" class="w-full sm:w-auto text-center bg-white hover:bg-zinc-200 text-black text-sm font-semibold px-8 py-3 rounded-full transition-colors">
+                Оформити замовлення
+            </a>
+        </div>
+    {% else %}
+        <div class="text-center py-20 border border-dashed border-zinc-800 rounded-2xl">
+            <p class="text-zinc-500 text-sm mb-4">Твій кошик порожній.</p>
+            <a href="{% url 'inshop:catalog' %}" class="inline-block bg-white hover:bg-zinc-200 text-black text-xs font-semibold px-6 py-2.5 rounded-full transition-colors">
+                Перейти в каталог
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
